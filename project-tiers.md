@@ -32,6 +32,21 @@ Always check for these and always report them, whatever the tier:
   DHCP reservations, taking a host down).
 - Secrets in code, logs, commits or output.
 
+## Verification budget
+
+How much testing a change gets, for both the builder and the reviewer:
+
+- **Tier 1:** run the project's existing fast tests, if any (seconds, not
+  minutes), and check the main path by reading the code or trying it once by hand.
+  Don't add test frameworks, browser/e2e suites, scenario matrices, test-only
+  endpoints or mock modes, and don't ask for them in a review.
+- **Tier 2:** fast automated tests for the risky logic. A slower suite only if
+  it protects something in the safety floor.
+- **Tier 3:** whatever the project needs.
+
+If verifying a tier 1 change would take more than a minute or two, stop and say
+so instead of doing it.
+
 ## How reviews work
 
 - Review the whole feature once at the project's tier, not just the newest diff.
